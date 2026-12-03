@@ -9,7 +9,7 @@ export type Guideline = { text: string; link?: { label: string; href: string } }
 export const event = {
   name: "האלווין גלים",
   titleLead: "בת גלים חוגגת", // the small line above the name
-  tagline: "ממתק או ברדק",
+  tagline: "תודה לכולם, נתראה בשנה הבאה! 🎃",
   description: `ממתק או ברדק בשכונת בת גלים, חיפה. מוצאי שבת, ${date}, ${timeLabel}.`,
   dateLong: "מוצאי שבת, 31.10.2026",
   timeLabel,
