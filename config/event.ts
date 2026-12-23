@@ -11,8 +11,6 @@ export const event = {
   titleLead: "בת גלים חוגגת", // the small line above the name
   tagline: "תודה לכולם, נתראה בשנה הבאה! 🎃",
   description: `ממתק או ברדק בשכונת בת גלים, חיפה. מוצאי שבת, ${date}, ${timeLabel}.`,
-  dateLong: "מוצאי שבת, 31.10.2026",
-  timeLabel,
   backHome: "חזרה לדף הראשי",
 
   map: {

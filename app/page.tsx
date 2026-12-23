@@ -35,9 +35,6 @@ export default function Home() {
           <span className="text-5xl">{event.name}</span>
         </h1>
         <p className="text-2xl">{event.tagline}</p>
-        <p className="text-stone-300">
-          {event.dateLong} · {event.timeLabel}
-        </p>
       </header>
 
       <CtaLink {...map} />
