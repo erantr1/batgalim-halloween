@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Halloween Galim
 
-## Getting Started
+A small web app for the Halloween trick-or-treat in Bat Galim, Haifa, on 31.10.2026. Neighbors registered their homes as candy stations or spooky activities, and families got a map to walk between them. On the night: 21 candy stations, 5 activities and over 100 kids.
 
-First, run the development server:
+Live: https://batgalim-halloween.vercel.app. The event is over, so the map is closed, and every registration was deleted on 1.11.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+The site is in Hebrew and built for phones.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Pages
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `/`: event info and guidelines.
+- `/register`: register a home (candy) or an activity, and drop its pin on a map.
+- `/get-map`: a short sign-up for families who want to see the map.
+- `/map`: the map, for registered people only, once the organizers publish it. It also prints, with a numbered list of the places, for kids without a phone.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Stack
 
-## Learn More
+- **Next.js 16** (App Router, Cache Components), TypeScript and Tailwind, hosted on **Vercel**, which deploys every push.
+- **Supabase** (Postgres with row-level security) for the registrations.
+- **Leaflet** with **OpenStreetMap** tiles for the maps. No API keys.
 
-To learn more about Next.js, take a look at the following resources:
+## How privacy works
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The map shows real homes, so the rules live in the database, not only in the page:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- The browser uses Supabase's public key, which can only add registrations. It can't read, change or delete them.
+- The map comes from one database function, `map_points`. It returns map fields only, never phone numbers, and only to someone with a valid access key, once the organizers have published the map.
+- Every registration creates a random access key, kept in a cookie. Organizers can remove anyone by marking their row as rejected, which also closes their access. An organizer's own row can be flagged so they see the map before it's published.
+- No door codes are collected, and the site asks search engines not to list it.
 
-## Deploy on Vercel
+## Running it
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. `npm install`
+2. Copy `.env.example` to `.env.local` and fill in your Supabase project URL and its public (anon) key.
+3. Run the files in `supabase/migrations/` in order, in Supabase's SQL Editor.
+4. `npm run dev`, then open http://localhost:3000.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Organizers do everything else in the Supabase Table Editor, such as hiding a registration or publishing the map. There's no admin page.
+
+## How it was built
+
+With Claude Code. `CLAUDE.md` is the spec and the log of decisions made along the way. All the event's texts and settings are in `config/event.ts`.
